@@ -1,7 +1,7 @@
 **free
 // Data-processing example for IBM i (tested on PUB400.COM, OS400 V7R5).
 //
-// Increments the Quantity of every row in the ITEMS file by 1, in place, so
+// Increments the Quantity of every row in the ITEMS file by 2, in place, so
 // repeated runs accumulate. It also stamps the time of the run into a single
 // row in the LASTRUN control file. The files and sample data are created on
 // first run by run.sh (via pub400/setup.sql).
@@ -15,10 +15,10 @@ ctl-opt dftactgrp(*no) actgrp(*new);
 dcl-f items   usage(*update) rename(ITEMS:ITMREC);
 dcl-f lastrun usage(*update:*output) rename(LASTRUN:RUNREC);
 
-// Add 1 to the quantity of every row, in place.
+// Add 2 to the quantity of every row, in place.
 read items;
 dow not %eof(items);
-  QTY = QTY + 1;
+  QTY = QTY + 2;
   update itmrec;
   read items;
 enddo;
